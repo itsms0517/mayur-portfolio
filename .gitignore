@@ -40,3 +40,7 @@ Thumbs.db
 memory/
 test_reports/
 .emergent/
+
+# MongoDB test files
+backend/mongo-test.js
+backend/mongo-test.py
