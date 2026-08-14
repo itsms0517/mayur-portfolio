@@ -1,0 +1,136 @@
+{
+  "theme": "dark",
+  "project_type": "portfolio",
+  "art_direction": "Premium dark creative-art-direction style. Awwwards Site-of-the-Day level. Bold cohesive single distinctive art direction pushed to edge.",
+  "colors": {
+    "dark": {
+      "background": "#080808",
+      "primary_text": "#F5F5F5",
+      "secondary_text": "#888888",
+      "accent": "#B7FF3C",
+      "borders": "#252525"
+    },
+    "light": {
+      "background": "#F5F5F5",
+      "primary_text": "#080808",
+      "secondary_text": "#666666",
+      "accent": "#B7FF3C",
+      "borders": "#DCDCDC"
+    }
+  },
+  "typography": {
+    "headings": {
+      "font": "Space Grotesk, sans-serif",
+      "style": "uppercase, tracking-tight, leading-none, very large editorial typography in hero"
+    },
+    "body": {
+      "font": "Inter, sans-serif",
+      "style": "tracking-normal, leading-relaxed"
+    },
+    "hierarchy": {
+      "h1": "text-5xl md:text-6xl lg:text-[clamp(3.5rem,7vw,7rem)] leading-none tracking-tighter uppercase",
+      "h2": "text-4xl sm:text-5xl lg:text-6xl tracking-tight",
+      "h3": "text-2xl sm:text-3xl",
+      "body": "text-base lg:text-lg",
+      "label": "text-xs tracking-[0.2em] uppercase text-secondary-text"
+    }
+  },
+  "grids_and_layouts": {
+    "general": "Strong whitespace, asymmetrical layouts, large visual previews, thin borders, subtle grid overlay in background.",
+    "hero": "Two columns: massive text on left, floating visual composition with parallax on right. Large kinetic text with signature on-load moment (masked line-by-line reveal).",
+    "selected_work": "Varied asymmetric project layouts, not just a simple grid. Overlapping elements, different image aspect ratios.",
+    "graphic_design_showcase": "Masonry layout.",
+    "social_media_gallery": "Horizontal drag gallery using framer-motion.",
+    "ui_ux_case_studies": "Structured, clean bento-grid feeling to contrast with graphic section.",
+    "design_process": "1-6 step list, high contrast numbers (01-06) with large typography."
+  },
+  "motion": {
+    "scroll": "lenis smooth scroll (momentum, weight).",
+    "hero_reveal": "Masked line-by-line text reveal on load using framer-motion.",
+    "interactions": "Custom cursor on desktop ('VIEW' text inside cursor on hover over projects). Hover zoom/arrow/overlay on project thumbnails.",
+    "parallax": "Subtle parallax/3D hero moment for the right-side visual composition.",
+    "marquee": "Full-width animated marquee text strip ('DESIGN. CREATE. EXPLORE. REPEAT.'). One slow editorial marquee.",
+    "stats": "Animated counters using framer-motion."
+  },
+  "components": {
+    "loading_screen": "Fullscreen. Text 'MAYUR. GRAPHIC DESIGNER / UI/UX' with progress %. Fades out upwards.",
+    "navigation": "Fixed. Left: MAYUR., Right: WORK, ABOUT, EXPERTISE, CONTACT. Theme toggle. Shrinks on scroll. Blur backdrop (backdrop-blur-xl). Smooth scroll links. Mobile animated hamburger.",
+    "buttons": "Accent #B7FF3C used sparingly. Pill-shaped or sharp thin borders. Hover effects (fill background, text color change).",
+    "project_filter": "Text-based list (ALL / GRAPHIC DESIGN / BRANDING / SOCIAL MEDIA / POSTERS / UI-UX / MOTION). Active state uses Accent color line or text color.",
+    "cards": "Minimal UI, thin borders, premium spacing."
+  },
+  "media": {
+    "image_urls": {
+      "hero_visual": {
+        "url": "https://images.unsplash.com/photo-1622737133809-d95047b9e673?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMDNkJTIwZGVzaWduJTIwcmVuZGVyfGVufDB8fHx8MTc4NjIyMDYxMnww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract 3D floating cubes - for creative playground or hero right-side visual"
+      },
+      "portrait": {
+        "url": "https://images.unsplash.com/photo-1782069326883-090221bfcd6e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxjcmVhdGl2ZSUyMGRlc2lnbmVyJTIwcG9ydHJhaXQlMjBzdHVkaW8lMjBkYXJrfGVufDB8fHx8MTc4NjIyMDYxMnww&ixlib=rb-4.1.0&q=85",
+        "description": "Mayur portrait for the About section"
+      },
+      "branding_project_1": {
+        "url": "https://images.unsplash.com/photo-1759563874665-ffa9dfbd0205?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHw0fHxicmFuZCUyMGlkZW50aXR5JTIwcGFja2FnaW5nJTIwbW9ja3VwfGVufDB8fHx8MTc4NjIyMDYxMXww&ixlib=rb-4.1.0&q=85",
+        "description": "Premium brand packaging mockup"
+      },
+      "branding_project_2": {
+        "url": "https://images.unsplash.com/photo-1590102426275-8d1c367070d3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwyfHxicmFuZCUyMGlkZW50aXR5JTIwcGFja2FnaW5nJTIwbW9ja3VwfGVufDB8fHx8MTc4NjIyMDYxMXww&ixlib=rb-4.1.0&q=85",
+        "description": "Brand identity flatlay design"
+      },
+      "poster_project_1": {
+        "url": "https://images.unsplash.com/photo-1782422604168-a3a3a340a7f1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBwb3N0ZXIlMjBkZXNpZ24lMjB0eXBvZ3JhcGhpY3xlbnwwfHx8fDE3ODYyMjA2MTJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Typographic modern poster design 1"
+      },
+      "poster_project_2": {
+        "url": "https://images.unsplash.com/photo-1669909625629-c341fa2d2822?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBwb3N0ZXIlMjBkZXNpZ24lMjB0eXBvZ3JhcGhpY3xlbnwwfHx8fDE3ODYyMjA2MTJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Liquid typography 3D poster design"
+      },
+      "uiux_project_1": {
+        "url": "https://images.unsplash.com/photo-1783195016858-196aa1a7c76a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwdWklMjB1eCUyMG1vYmlsZSUyMGFwcHxlbnwwfHx8fDE3ODYyMjA2MTJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Minimalist UI UX Mobile App"
+      },
+      "uiux_project_2": {
+        "url": "https://images.unsplash.com/photo-1782328525381-45db8b20bb59?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwdWklMjB1eCUyMG1vYmlsZSUyMGFwcHxlbnwwfHx8fDE3ODYyMjA2MTJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern app dashboard presentation"
+      }
+    }
+  },
+  "instructions_to_main_agent": {
+    "1": "Use pure HTML/Tailwind for the creative marketing sections. Only use Shadcn/UI for functional elements like forms, dropdowns, or dense UI case studies.",
+    "2": "Create a fully functioning light/dark theme toggle.",
+    "3": "Use `framer-motion` for scroll reveals, kinetic hero text, page transitions, drag galleries, and custom cursor.",
+    "4": "Integrate `@studio-freight/react-lenis` or `lenis` for smooth scrolling. This is absolutely mandatory for the premium Awwwards feel.",
+    "5": "Do NOT use default Inter/Roboto for headings. Space Grotesk must be loaded via Google Fonts or next/font.",
+    "6": "Respect the color palette strictly. Accent color (#B7FF3C) must be used sparingly for maximum impact.",
+    "7": "Do not center align everything. Embrace asymmetry and grid tension. Real product photography should be treated deliberately (spotlights, clipped frames).",
+    "8": "Implement a full-width animated marquee.",
+    "9": "Implement the loading screen component (0-100% counter with name and roles) that fires on load and fades out.",
+    "10": "Ensure every interactive element has `data-testid` attribute for robust automated testing."
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur). Never use completely transparent overlays.",
+    "You MUST NOT apply universal transition. Eg: `transition: all`.",
+    "You MUST NOT center align the app container.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN.",
+    "Use `sonner` for toasts.",
+    "GENERAL UI UX DESIGN GUIDELINES: All interactive and key informational elements MUST include a `data-testid` attribute to facilitate robust automated testing."
+  ],
+  "accessibility": {
+    "contrast": "Ensure Space Grotesk headings in light mode have sufficient contrast. Black text inside the #B7FF3C accent button.",
+    "motion": "Respect prefers-reduced-motion CSS media query."
+  },
+  "libraries": {
+    "framer-motion": "For all layout animations, drag interactions, scroll-linked animations.",
+    "lucide-react": "For UI icons.",
+    "lenis": "For smooth momentum scrolling.",
+    "react-fast-marquee": "For the full-width typography strip."
+  }
+}
