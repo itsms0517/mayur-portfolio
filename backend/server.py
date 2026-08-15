@@ -1,7 +1,6 @@
 import os
 import logging
 from datetime import datetime, timezone
-from typing import Optional
 
 import httpx
 from dotenv import load_dotenv
@@ -11,36 +10,46 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, EmailStr, Field
 
 
-# ---------------------------------------------------------
-# Environment
-# ---------------------------------------------------------
+# =========================================================
+# ENVIRONMENT
+# =========================================================
 
 load_dotenv(override=True)
 
 MONGO_URL = os.getenv("MONGO_URL")
 DB_NAME = os.getenv("DB_NAME", "portfolio")
-CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3000")
+
+CORS_ORIGINS = os.getenv(
+    "CORS_ORIGINS",
+    "http://localhost:3000",
+)
 
 RESEND_API_KEY = os.getenv("RESEND_API_KEY")
 OWNER_EMAIL = os.getenv("OWNER_EMAIL")
-EMAIL_FROM_NAME = os.getenv("EMAIL_FROM_NAME", "Mayur Portfolio")
+
+EMAIL_FROM_NAME = os.getenv(
+    "EMAIL_FROM_NAME",
+    "Mayur Portfolio",
+)
+
 EMAIL_FROM_ADDRESS = os.getenv(
     "EMAIL_FROM_ADDRESS",
     "onboarding@resend.dev",
 )
 
 
-# ---------------------------------------------------------
-# Logging
-# ---------------------------------------------------------
+# =========================================================
+# LOGGING
+# =========================================================
 
 logging.basicConfig(level=logging.INFO)
+
 logger = logging.getLogger("portfolio")
 
 
-# ---------------------------------------------------------
-# Validate required environment variables
-# ---------------------------------------------------------
+# =========================================================
+# REQUIRED ENVIRONMENT VARIABLES
+# =========================================================
 
 required_variables = {
     "MONGO_URL": MONGO_URL,
@@ -49,7 +58,8 @@ required_variables = {
 }
 
 missing_variables = [
-    name for name, value in required_variables.items()
+    name
+    for name, value in required_variables.items()
     if not value
 ]
 
@@ -60,9 +70,9 @@ if missing_variables:
     )
 
 
-# ---------------------------------------------------------
-# FastAPI
-# ---------------------------------------------------------
+# =========================================================
+# FASTAPI
+# =========================================================
 
 app = FastAPI(
     title="Mayur Portfolio API",
@@ -70,9 +80,9 @@ app = FastAPI(
 )
 
 
-# ---------------------------------------------------------
+# =========================================================
 # CORS
-# ---------------------------------------------------------
+# =========================================================
 
 origins = [
     origin.strip().rstrip("/")
@@ -95,9 +105,9 @@ app.add_middleware(
 )
 
 
-# ---------------------------------------------------------
-# MongoDB
-# ---------------------------------------------------------
+# =========================================================
+# MONGODB
+# =========================================================
 
 mongo_client = AsyncIOMotorClient(
     MONGO_URL,
@@ -105,52 +115,74 @@ mongo_client = AsyncIOMotorClient(
 )
 
 database = mongo_client[DB_NAME]
+
 contacts_collection = database["contacts"]
 
 
-# ---------------------------------------------------------
-# Request model
-# ---------------------------------------------------------
+# =========================================================
+# CONTACT REQUEST MODEL
+# =========================================================
 
 class ContactRequest(BaseModel):
-    name: str = Field(..., min_length=1, max_length=100)
-    email: EmailStr
-    project_type: str = Field(
-        default="General Enquiry",
+
+    # Client's name
+    name: str = Field(
+        ...,
+        min_length=2,
         max_length=100,
     )
-    message: str = Field(..., min_length=1, max_length=5000)
+
+    # Client's email
+    email: EmailStr
+
+    # Project/service selected by client
+    project_type: str = Field(
+        default="General Enquiry",
+        min_length=1,
+        max_length=100,
+    )
+
+    # Client's message
+    message: str = Field(
+        ...,
+        min_length=1,
+        max_length=5000,
+    )
 
 
-# ---------------------------------------------------------
-# Root API
-# ---------------------------------------------------------
+# =========================================================
+# ROOT
+# =========================================================
 
 @app.get("/")
 async def root():
+
     return {
         "message": "Mayur Portfolio API is running"
     }
 
 
-# ---------------------------------------------------------
-# Basic API test
-# ---------------------------------------------------------
+# =========================================================
+# API TEST
+# =========================================================
 
 @app.get("/api/")
 async def api_root():
+
     return {
         "message": "Hello World"
     }
 
 
-# ---------------------------------------------------------
-# MongoDB health check
-# ---------------------------------------------------------
+# =========================================================
+# DATABASE STATUS
+# =========================================================
 
 @app.get("/api/status")
 async def api_status():
+
     try:
+
         await mongo_client.admin.command("ping")
 
         return {
@@ -159,7 +191,10 @@ async def api_status():
         }
 
     except Exception as error:
-        logger.exception("MongoDB connection failed")
+
+        logger.exception(
+            "MongoDB connection failed"
+        )
 
         raise HTTPException(
             status_code=500,
@@ -167,14 +202,28 @@ async def api_status():
         ) from error
 
 
-# ---------------------------------------------------------
-# Send email through Resend
-# ---------------------------------------------------------
+# =========================================================
+# SEND EMAIL TO OWNER
+# =========================================================
 
-async def send_owner_email(contact: ContactRequest):
+async def send_owner_email(
+    contact: ContactRequest,
+):
+
+    # -----------------------------------------------------
+    # Email HTML
+    # -----------------------------------------------------
+
     email_html = f"""
     <!DOCTYPE html>
+
     <html>
+
+    <head>
+        <meta charset="UTF-8">
+        <title>New Portfolio Enquiry</title>
+    </head>
+
     <body style="
         margin:0;
         padding:30px;
@@ -188,11 +237,12 @@ async def send_owner_email(contact: ContactRequest):
             background:#1a1a1a;
             padding:30px;
             border-radius:12px;
+            color:#ffffff;
         ">
 
             <h1 style="
-                color:#ffffff;
                 margin-top:0;
+                color:#ffffff;
             ">
                 New Portfolio Enquiry
             </h1>
@@ -203,30 +253,30 @@ async def send_owner_email(contact: ContactRequest):
                 margin:20px 0;
             ">
 
-            <p style="color:#ffffff;">
-                <strong>Name:</strong>
+            <p>
+                <strong>Client Name:</strong><br>
                 {contact.name}
             </p>
 
-            <p style="color:#ffffff;">
-                <strong>Email:</strong>
+            <p>
+                <strong>Client Email:</strong><br>
                 {contact.email}
             </p>
 
-            <p style="color:#ffffff;">
-                <strong>Project Type:</strong>
+            <p>
+                <strong>Project Type:</strong><br>
                 {contact.project_type}
             </p>
 
-            <p style="color:#ffffff;">
-                <strong>Message:</strong>
+            <p>
+                <strong>Client Message:</strong>
             </p>
 
             <div style="
-                color:#dddddd;
                 background:#222222;
                 padding:15px;
                 border-radius:8px;
+                color:#dddddd;
                 line-height:1.6;
             ">
                 {contact.message}
@@ -243,33 +293,85 @@ async def send_owner_email(contact: ContactRequest):
         </div>
 
     </body>
+
     </html>
     """
 
+    # -----------------------------------------------------
+    # RESEND PAYLOAD
+    # -----------------------------------------------------
+
     payload = {
-        "from": f"{EMAIL_FROM_NAME} <{EMAIL_FROM_ADDRESS}>",
-        "to": [OWNER_EMAIL],
-        "reply_to": [str(contact.email)],
+
+        # Your verified/test sender
+        "from": (
+            f"{EMAIL_FROM_NAME} "
+            f"<{EMAIL_FROM_ADDRESS}>"
+        ),
+
+        # Your email address
+        "to": [
+            OWNER_EMAIL
+        ],
+
+        # IMPORTANT:
+        # Replying to this email will reply to the client
+        "reply_to": [
+            str(contact.email)
+        ],
+
         "subject": (
-            f"New portfolio enquiry - "
+            "New portfolio enquiry - "
             f"{contact.name}"
         ),
+
         "html": email_html,
     }
 
+    # -----------------------------------------------------
+    # RESEND HEADERS
+    # -----------------------------------------------------
+
     headers = {
-        "Authorization": f"Bearer {RESEND_API_KEY}",
+        "Authorization": (
+            f"Bearer {RESEND_API_KEY}"
+        ),
         "Content-Type": "application/json",
     }
 
-    async with httpx.AsyncClient(timeout=30) as client:
-        response = await client.post(
-            "https://api.resend.com/emails",
-            headers=headers,
-            json=payload,
+    # -----------------------------------------------------
+    # SEND
+    # -----------------------------------------------------
+
+    try:
+
+        async with httpx.AsyncClient(
+            timeout=30
+        ) as client:
+
+            response = await client.post(
+                "https://api.resend.com/emails",
+                headers=headers,
+                json=payload,
+            )
+
+    except Exception as error:
+
+        logger.exception(
+            "Could not connect to Resend"
         )
 
+        raise HTTPException(
+            status_code=502,
+            detail="Could not connect to email service",
+        ) from error
+
+    # -----------------------------------------------------
+    # RESEND ERROR
+    # -----------------------------------------------------
+
     if response.status_code >= 400:
+
         logger.error(
             "Resend error: %s",
             response.text,
@@ -280,31 +382,51 @@ async def send_owner_email(contact: ContactRequest):
             detail="Email service failed",
         )
 
+    # -----------------------------------------------------
+    # SUCCESS
+    # -----------------------------------------------------
+
     return response.json()
 
 
-# ---------------------------------------------------------
-# Contact form
-# ---------------------------------------------------------
+# =========================================================
+# CONTACT FORM
+# =========================================================
 
 @app.post("/api/contact")
-async def create_contact(contact: ContactRequest):
+async def create_contact(
+    contact: ContactRequest,
+):
 
-    # Save contact enquiry to MongoDB
+    # =====================================================
+    # SAVE CLIENT DATA TO MONGODB
+    # =====================================================
+
     contact_document = {
+
         "name": contact.name,
-        "email": str(contact.email),
+
+        "email": str(
+            contact.email
+        ),
+
         "project_type": contact.project_type,
+
         "message": contact.message,
-        "created_at": datetime.now(timezone.utc),
+
+        "created_at": datetime.now(
+            timezone.utc
+        ),
     }
 
     try:
+
         result = await contacts_collection.insert_one(
             contact_document
         )
 
     except Exception as error:
+
         logger.exception(
             "Failed to save contact enquiry"
         )
@@ -314,45 +436,76 @@ async def create_contact(contact: ContactRequest):
             detail="Failed to save contact enquiry",
         ) from error
 
-    # Send email notification
-    try:
-        email_result = await send_owner_email(contact)
 
-    except HTTPException:
-        # Contact is already safely stored in MongoDB.
-        # Don't delete it if email sending fails.
-        logger.exception(
-            "Contact saved but email notification failed"
+    # =====================================================
+    # SEND EMAIL
+    # =====================================================
+
+    try:
+
+        email_result = await send_owner_email(
+            contact
+        )
+
+    except HTTPException as error:
+
+        logger.error(
+            "Contact saved but email notification failed: %s",
+            error.detail,
         )
 
         return {
+
             "success": True,
+
             "message": (
                 "Your message was received, "
-                "but the email notification could not "
-                "be sent."
+                "but the email notification "
+                "could not be sent."
             ),
-            "contact_id": str(result.inserted_id),
+
+            "contact_id": str(
+                result.inserted_id
+            ),
+
             "email_sent": False,
         }
 
+
+    # =====================================================
+    # SUCCESS RESPONSE
+    # =====================================================
+
     return {
+
         "success": True,
-        "message": "Your message has been sent successfully.",
-        "contact_id": str(result.inserted_id),
+
+        "message": (
+            "Your message has been "
+            "sent successfully."
+        ),
+
+        "contact_id": str(
+            result.inserted_id
+        ),
+
         "email_sent": True,
-        "email_id": email_result.get("id"),
+
+        "email_id": email_result.get(
+            "id"
+        ),
     }
 
 
-# ---------------------------------------------------------
-# Get contact enquiries
-# ---------------------------------------------------------
+# =========================================================
+# GET CONTACT ENQUIRIES
+# =========================================================
 
 @app.get("/api/contact")
 async def get_contacts():
 
     try:
+
         contacts = await contacts_collection.find(
             {},
             {
@@ -369,11 +522,15 @@ async def get_contacts():
         ).to_list(100)
 
         for contact in contacts:
-            contact["_id"] = str(contact["_id"])
+
+            contact["_id"] = str(
+                contact["_id"]
+            )
 
         return contacts
 
     except Exception as error:
+
         logger.exception(
             "Failed to fetch contact enquiries"
         )
@@ -384,10 +541,11 @@ async def get_contacts():
         ) from error
 
 
-# ---------------------------------------------------------
-# Shutdown
-# ---------------------------------------------------------
+# =========================================================
+# SHUTDOWN
+# =========================================================
 
 @app.on_event("shutdown")
 async def shutdown():
+
     mongo_client.close()
