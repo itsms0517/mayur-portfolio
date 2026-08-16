@@ -51,7 +51,7 @@ export const About = () => (
           </Reveal>
           <Reveal delay={0.2}>
             <div className="grid grid-cols-2 gap-y-5 gap-x-4">
-              {[["Role", "Graphic & UI/UX Designer"], ["Location", "India"], ["Focus", "Branding · Digital · UI"], ["Status", "Available"]].map(([k, v]) => (
+              {[["Role", "Graphic & UI/UX Designer"], ["Location", "India"], ["Focus", "Branding · Digital · UI"], ["Experience", "1+ Year"]].map(([k, v]) => (
                 <div key={k}>
                   <div className="text-[10px] tracking-[0.2em] uppercase text-muted mb-1">{k}</div>
                   <div className="text-sm text-ink">{v}</div>

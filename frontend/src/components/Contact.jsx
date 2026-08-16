@@ -22,7 +22,7 @@ export const Contact = () => {
     const e = {};
     if (!form.name.trim()) e.name = "Name is required";
     if (!form.email.trim()) e.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email";
+    else if (!/^[^\s@]+@[^\s37@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email";
     if (!form.message.trim()) e.message = "Message is required";
     else if (form.message.trim().length < 10) e.message = "Message is too short";
     setErrors(e);

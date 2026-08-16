@@ -85,7 +85,7 @@ export const Hero = ({ onNav }) => {
             style={{ ...p(-18), border: "1px solid var(--border)" }}
             data-cursor="view"
           >
-            <img src={IMAGES.portrait} alt="Mayur portrait" loading="eager" className="w-full h-full object-cover" />
+            <img src="/Images/My.png" alt="Mayur portrait" loading="eager" className="w-full h-full object-cover" />
           </motion.div>
 
           <motion.div
@@ -96,7 +96,7 @@ export const Hero = ({ onNav }) => {
             style={{ ...p(28), border: "1px solid var(--border)" }}
             data-cursor="view"
           >
-            <img src={IMAGES.uiMobile} alt="UI screen" loading="lazy" className="w-full h-full object-cover" />
+            <img src="/Images/unnamed.png" alt="UI screen" loading="lazy" className="w-full h-full object-cover" />
           </motion.div>
 
           <motion.div
